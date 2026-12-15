@@ -69,6 +69,28 @@ nav::-webkit-scrollbar { display: none; }
 .garsy-text { font-size: 13px; color: var(--text2); line-height: 1.65; }
 .garsy-text strong { color: var(--amber); font-weight: 600; }
 
+/* ROLLING CALENDAR (Scoped to #rolling-calendar) */
+.cal-controls-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.cal-month-select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-family: var(--ff); font-size: 13px; font-weight: 600; cursor: pointer; }
+.cal-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--text2); }
+.cal-leg-item { display: inline-flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; }
+.cal-grid-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(120px, 1fr)); min-width: 840px; }
+.cal-dow { padding: 10px 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); background: var(--surface2); border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+.cal-dow:last-child { border-right: none; }
+.cal-cell { min-height: 108px; padding: 10px 11px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; background: var(--bg); transition: background 0.15s; }
+.cal-cell:nth-child(7n) { border-right: none; }
+.cal-cell.empty { background: rgba(15, 25, 35, 0.45); color: var(--text3); }
+.cal-cell.type-abs { background: rgba(139, 92, 246, 0.06); }
+.cal-cell.type-body { background: rgba(245, 158, 11, 0.06); }
+.cal-cell.type-combo { background: rgba(34, 197, 94, 0.07); }
+.cal-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cal-date-num { font-size: 13px; font-weight: 800; color: var(--text); }
+.cal-cycle-tag { font-size: 10px; font-weight: 600; color: var(--text3); }
+.cal-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 5px; display: inline-block; width: fit-content; }
+.cal-title { font-size: 12px; font-weight: 700; line-height: 1.3; }
+.cal-note { font-size: 10.5px; color: var(--text2); line-height: 1.35; }
+
 /* PHASE NAVIGATOR */
 .phase-tabs { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
 .ptab { padding: 9px 20px; border-radius: 40px; font-weight: 700; font-size: 13px; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text2); transition: all 0.2s ease; font-family: var(--ff); }
@@ -196,6 +218,7 @@ footer { padding: 44px 24px; border-top: 1px solid var(--border); text-align: ce
   <span class="nav-logo">ELITE COACH</span>
   <span class="nav-sep"></span>
   <a href="#strategy">Strategy</a>
+  <a href="#rolling-calendar">Calendar</a>
   <a href="#phases">Phases</a>
   <a href="#condition-phases">Medical Phases</a>
   <a href="#ab-routine">Core Plan</a>
@@ -256,8 +279,40 @@ footer { padding: 44px 24px; border-top: 1px solid var(--border); text-align: ce
   </div>
 </section>
 
+<!-- ROLLING CYCLE CALENDAR (Dec 2026 – Jan 2028) -->
+<section id="rolling-calendar" class="sec sec-alt">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Rolling Whiteboard Loop · Dec 2026 – Jan 2028</div>
+      <h2 class="sec-h2">Month-Wise Rolling Cycle Calendar</h2>
+      <p class="sec-desc">Continuous 11-day loop from your whiteboard: ⚪ (Abs), ⬜ (Body/Push/Pull), ⬜+⚪ (Legs + Abs Finisher), with added free days between mid-week sessions and 2 free days before the final pull session—repeating automatically from Day 1 the next day.</p>
+    </div>
+
+    <div class="cal-controls-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <label for="calMonthSelect" style="font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.08em;">Select Month:</label>
+        <select id="calMonthSelect" class="cal-month-select"></select>
+      </div>
+      <div class="cal-legend">
+        <span class="cal-leg-item"><span style="color:#8B5CF6;font-weight:800;">⚪</span> Abs (Ball)</span>
+        <span class="cal-leg-item"><span style="color:#F59E0B;font-weight:800;">⬜</span> Body / Push / Pull (Square)</span>
+        <span class="cal-leg-item"><span style="color:#22C55E;font-weight:800;">⬜+⚪</span> Legs + Abs Finisher</span>
+        <span class="cal-leg-item"><span style="color:var(--text3);font-weight:800;">—</span> Free / Rest Day</span>
+      </div>
+    </div>
+
+    <div class="cal-grid-wrap">
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <div class="rest-box" id="calMonthSummary">
+      📅 Cycle starts on <strong>Dec 1, 2026 (Cycle Day 1)</strong> and repeats seamlessly every 11 days through <strong>January 2028</strong>.
+    </div>
+  </div>
+</section>
+
 <!-- PHASES -->
-<section id="phases" class="sec sec-alt">
+<section id="phases" class="sec">
   <div class="sec-inner">
     <div class="sec-head">
       <div class="sec-eyebrow">The Training System</div>
@@ -275,7 +330,7 @@ footer { padding: 44px 24px; border-top: 1px solid var(--border); text-align: ce
 </section>
 
 <!-- CONDITION-SPECIFIC PHASES -->
-<section id="condition-phases" class="sec">
+<section id="condition-phases" class="sec sec-alt">
   <div class="sec-inner">
     <div class="sec-head">
       <div class="sec-eyebrow">Medical Adaptation</div>
@@ -295,7 +350,7 @@ footer { padding: 44px 24px; border-top: 1px solid var(--border); text-align: ce
 </section>
 
 <!-- AB ROUTINE -->
-<section id="ab-routine" class="sec sec-alt">
+<section id="ab-routine" class="sec">
   <div class="sec-inner">
     <div class="sec-head">
       <div class="sec-eyebrow">Targeted Core</div>
@@ -307,7 +362,7 @@ footer { padding: 44px 24px; border-top: 1px solid var(--border); text-align: ce
 </section>
 
 <!-- STAMINA & LIBIDO OPTIMIZATION PLAN -->
-<section id="libido-plan" class="sec" style="border-bottom: 1px solid var(--border);">
+<section id="libido-plan" class="sec sec-alt" style="border-bottom: 1px solid var(--border);">
   <div class="sec-inner">
     <div class="sec-head">
       <div class="sec-eyebrow">Autonomic &amp; Vascular Conditioning</div>
@@ -775,6 +830,100 @@ const TIMELINE = [
   {week:'21–26', title:'The Reveal', body:'Target physique achieved. Chest, arms, and legs visibly transformed. Calisthenics strength is exceptional. 26 weeks of scientific discipline locked in as your new baseline forever.'}
 ];
 
+// ROLLING CALENDAR DATA (Dec 2026 – Jan 2028, 11-day rolling loop)
+const CYCLE_11 = [
+  { cDay:1,  type:'rest',  sym:'—',     badge:'FREE / REST',  title:'Rest Day (Mon Base)',      color:'#64748B', note:'Free day; next day starts Abs 1.' },
+  { cDay:2,  type:'abs',   sym:'⚪',    badge:'⚪ ABS 1',     title:'Abs Workout 1',            color:'#8B5CF6', note:'Core & abs ball element; free day follows.' },
+  { cDay:3,  type:'rest',  sym:'—',     badge:'FREE BUFFER',  title:'Added Free Day',           color:'#64748B', note:'Extra rest buffer before Push/Body.' },
+  { cDay:4,  type:'body',  sym:'⬜',    badge:'⬜ PUSH/BODY', title:'Push & Body Workout',      color:'#F59E0B', note:'Square body/push routine; free day follows.' },
+  { cDay:5,  type:'rest',  sym:'—',     badge:'FREE BUFFER',  title:'Added Free Day',           color:'#64748B', note:'Extra rest buffer before Abs 2.' },
+  { cDay:6,  type:'abs',   sym:'⚪',    badge:'⚪ ABS 2',     title:'Abs Workout 2',            color:'#8B5CF6', note:'Core & abs ball element; Fri rest next.' },
+  { cDay:7,  type:'rest',  sym:'—',     badge:'FREE / REST',  title:'Rest Day (Fri Base)',      color:'#64748B', note:'Free day; Legs + Abs Finisher next.' },
+  { cDay:8,  type:'combo', sym:'⬜+⚪', badge:'⬜+⚪ LEGS/ABS',title:'Lower Body + Abs Finish', color:'#22C55E', note:'Square legs + ball abs finisher; 2 free days next.' },
+  { cDay:9,  type:'rest',  sym:'—',     badge:'FREE 1 OF 2',  title:'Added Free Day (1/2)',     color:'#64748B', note:'First of two free days before Pull/Back.' },
+  { cDay:10, type:'rest',  sym:'—',     badge:'FREE 2 OF 2',  title:'Added Free Day (2/2)',     color:'#64748B', note:'Second free day; Pull/Back starts next.' },
+  { cDay:11, type:'body',  sym:'⬜',    badge:'⬜ PULL/BACK', title:'Pull & Back Workout',      color:'#3B82F6', note:'Square pull/back routine; loops to Day 1 next.' }
+];
+
+const CAL_START = new Date(2026, 11, 1); // Dec 1, 2026
+const CAL_MONTHS = [];
+(function buildMonths(){
+  let y = 2026, m = 11;
+  while (y < 2028 || (y === 2028 && m === 0)) {
+    CAL_MONTHS.push({ year: y, month: m });
+    m++;
+    if (m > 11) { m = 0; y++; }
+  }
+})();
+
+let selectedCalIdx = 0;
+
+function getCycleStepForDate(dt){
+  const utcA = Date.UTC(CAL_START.getFullYear(), CAL_START.getMonth(), CAL_START.getDate());
+  const utcB = Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate());
+  const diffDays = Math.floor((utcB - utcA) / 86400000);
+  const mod = ((diffDays % 11) + 11) % 11;
+  return CYCLE_11[mod];
+}
+
+function renderRollingCalendar(){
+  const sel = document.getElementById('calMonthSelect');
+  if (!sel.options.length) {
+    sel.innerHTML = CAL_MONTHS.map((item, idx) => {
+      const label = new Date(item.year, item.month, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      return `<option value="${idx}"${idx === selectedCalIdx ? ' selected' : ''}>${label}</option>`;
+    }).join('');
+    sel.addEventListener('change', (e) => {
+      selectedCalIdx = +e.target.value;
+      renderRollingCalendar();
+    });
+  } else {
+    sel.value = String(selectedCalIdx);
+  }
+
+  const { year, month } = CAL_MONTHS[selectedCalIdx];
+  const firstDow = new Date(year, month, 1).getDay(); // 0=Sun..6=Sat
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for (let i = 0; i < firstDow; i++) {
+    html += `<div class="cal-cell empty"></div>`;
+  }
+
+  let absCount = 0, bodyCount = 0, comboCount = 0, restCount = 0;
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dt = new Date(year, month, day);
+    const step = getCycleStepForDate(dt);
+    if (step.type === 'abs') absCount++;
+    else if (step.type === 'body') bodyCount++;
+    else if (step.type === 'combo') comboCount++;
+    else restCount++;
+
+    html += `
+      <div class="cal-cell type-${step.type}">
+        <div class="cal-top">
+          <span class="cal-date-num">${day}</span>
+          <span class="cal-cycle-tag">Cycle D${step.cDay}/11</span>
+        </div>
+        <span class="cal-badge" style="background:${step.color}22;color:${step.color};border:1px solid ${step.color}44;">${step.badge}</span>
+        <div class="cal-title" style="color:${step.type === 'rest' ? 'var(--text2)' : 'var(--text)'};">${step.title}</div>
+        <div class="cal-note">${step.note}</div>
+      </div>`;
+  }
+
+  const totalCells = firstDow + daysInMonth;
+  const trailing = (7 - (totalCells % 7)) % 7;
+  for (let i = 0; i < trailing; i++) {
+    html += `<div class="cal-cell empty"></div>`;
+  }
+
+  document.getElementById('calGrid').innerHTML = html;
+  const mLabel = new Date(year, month, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  document.getElementById('calMonthSummary').innerHTML =
+    `📅 <strong>${mLabel}</strong> — <strong>${absCount}</strong> Abs (⚪) · <strong>${bodyCount}</strong> Push/Pull Body (⬜) · <strong>${comboCount}</strong> Legs+Abs (⬜+⚪) · <strong>${restCount}</strong> Free/Rest days (rolling 11-day loop from Dec 1, 2026 to Jan 2028).`;
+}
+
 let activePhase = 'p05';
 let activeDay = 'wednesday';
 let activeTimeline = 0;
@@ -962,6 +1111,7 @@ function renderCAll(){
   renderCWorkout();
 }
 
+renderRollingCalendar();
 renderAll();
 renderCAll();
 renderAbRoutine();
